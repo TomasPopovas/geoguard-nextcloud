@@ -32,7 +32,20 @@ I look after several Nextcloud servers and wanted to decide which countries they
 
 GeoGuard was made together with Claude, an AI assistant by Anthropic. The idea, the design decisions, testing on a live server and maintenance are mine; Claude wrote the code, the automated checks and the translations. The full source code is open, so you can check exactly what it does.
 
-This is an early version. Start in observe mode.
+This is an early version, so start in observe mode.
+
+### What has been checked
+
+On my production server (Nextcloud 35.0.4, users from Active Directory) in blocking mode:
+
+- a visitor from another country is blocked and gets a page with a code; the administrator finds the record in the journal by this code
+- public share links, the Nextcloud mobile app and Orbit are blocked in the same way
+- an open session is closed when the country changes
+- without the VPN everything opens as usual; sign-in with an LDAP password and 2FA works
+- a login as "root" bans the address at once, the ban list shows the address and the reason, and the unban button works
+- the IP databases update with the button
+
+The automated scenarios were run on clean installs of Nextcloud 33, 34 and 35.
 
 ### Features
 
@@ -137,7 +150,7 @@ sudo -u www-data php occ geoguard:unban 203.0.113.5
 - Requests that do not go through Nextcloud's PHP are not checked: static files, `status.php`, notify_push, the Talk signaling server, OnlyOffice.
 - A VPN or proxy in an allowed country gets past any country list. Country blocking reduces noise and risk; it does not replace strong passwords and 2FA.
 - If no database is loaded or the app hits an error, the request is let through and the error goes to the Nextcloud log.
-- Not tested yet: LDAP sign-ins, a real SIEM, syslog over TLS, a real CMU SSOP file.
+- Not tested yet: a real SIEM, syslog over TLS, a real CMU SSOP file.
 
 ### Security and privacy
 
@@ -169,7 +182,20 @@ Ich betreue mehrere Nextcloud-Server und wollte festlegen, aus welchen Ländern 
 
 GeoGuard ist zusammen mit Claude entstanden, einem KI-Assistenten von Anthropic. Die Idee, die Designentscheidungen, das Testen auf einem produktiven Server und die Pflege liegen bei mir; Claude hat den Code, die automatischen Prüfungen und die Übersetzungen geschrieben. Der vollständige Quellcode ist offen, sodass Sie genau prüfen können, was die App tut.
 
-Dies ist eine frühe Version. Beginnen Sie im Beobachtungsmodus.
+Dies ist eine frühe Version, beginnen Sie daher im Beobachtungsmodus.
+
+### Was geprüft wurde
+
+Auf meinem produktiven Server (Nextcloud 35.0.4, Benutzer aus Active Directory) im Sperrmodus:
+
+- Besucher aus einem anderen Land werden gesperrt und sehen eine Seite mit einem Code; über diesen Code findet der Administrator den Eintrag im Protokoll
+- öffentliche Links, die mobile Nextcloud-App und Orbit werden ebenso gesperrt
+- eine offene Sitzung wird geschlossen, wenn sich das Land ändert
+- ohne VPN öffnet sich alles wie gewohnt; die Anmeldung mit LDAP-Passwort und 2FA funktioniert
+- eine Anmeldung als „root“ sperrt die Adresse sofort, die Sperrliste zeigt Adresse und Grund, und das Aufheben der Sperre funktioniert
+- die IP-Datenbanken lassen sich per Schaltfläche aktualisieren
+
+Die automatischen Szenarien liefen auf Neuinstallationen von Nextcloud 33, 34 und 35.
 
 ### Funktionen
 
@@ -264,7 +290,7 @@ sudo -u www-data php occ geoguard:unban 203.0.113.5
 - Anfragen, die nicht durch das PHP von Nextcloud laufen, werden nicht geprüft: statische Dateien, `status.php`, notify_push, der Talk-Signaling-Server, OnlyOffice.
 - Ein VPN oder Proxy in einem erlaubten Land umgeht jede Länderliste. Ländersperren verringern Störungen und Risiko, ersetzen aber keine starken Passwörter und keine 2FA.
 - Ist keine Datenbank geladen oder tritt in der App ein Fehler auf, wird die Anfrage durchgelassen und der Fehler ins Nextcloud-Log geschrieben.
-- Noch nicht getestet: Anmeldung über LDAP, ein echtes SIEM, Syslog über TLS, eine echte CMU-SSOP-Datei.
+- Noch nicht getestet: ein echtes SIEM, Syslog über TLS, eine echte CMU-SSOP-Datei.
 
 ### Sicherheit und Datenschutz
 
@@ -290,7 +316,20 @@ GeoGuard — приложение для Nextcloud, которое ограни�
 
 GeoGuard сделан вместе с Claude, ИИ-ассистентом компании Anthropic. Идея, решения по устройству, проверка на рабочем сервере и сопровождение — мои; код, автоматические проверки и переводы написал Claude. Исходный код полностью открыт, так что можно проверить, что именно он делает.
 
-Это ранняя версия. Начинайте с режима наблюдения.
+Это ранняя версия, поэтому начинайте с режима наблюдения.
+
+### Что проверено
+
+На моём рабочем сервере (Nextcloud 35.0.4, пользователи из Active Directory) в режиме блокировки:
+
+- посетитель из другой страны закрыт и видит страницу с кодом; по этому коду администратор находит запись в журнале
+- публичные ссылки, мобильное приложение Nextcloud и Orbit закрываются так же
+- открытая сессия закрывается при смене страны
+- без VPN всё открывается как обычно; вход по паролю LDAP с 2FA работает
+- вход под root сразу банит адрес, в списке видны адрес и причина, кнопка разбана работает
+- базы IP обновляются кнопкой
+
+Автоматические сценарии прогнаны на чистых установках Nextcloud 33, 34 и 35.
 
 ### Возможности
 
@@ -385,7 +424,7 @@ sudo -u www-data php occ geoguard:unban 203.0.113.5
 - Не проверяется то, что не проходит через PHP Nextcloud: статические файлы, `status.php`, notify_push, сервер сигнализации Talk, OnlyOffice.
 - VPN или прокси в разрешённой стране обходит любой список стран. Блокировка по странам уменьшает шум и риск, но не заменяет стойкие пароли и 2FA.
 - Если ни одна база не загружена или в приложении произошла ошибка, запрос пропускается, а ошибка пишется в журнал Nextcloud.
-- Пока не проверено: вход через LDAP, реальная SIEM, syslog по TLS, настоящий файл ЦМУ ССОП.
+- Пока не проверено: реальная SIEM, syslog по TLS, настоящий файл ЦМУ ССОП.
 
 ### Безопасность и приватность
 
