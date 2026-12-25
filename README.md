@@ -6,7 +6,7 @@
 
 **Decide which countries your Nextcloud opens from**
 
-[![Release](https://img.shields.io/github/v/release/TomasPopovas/geoguard-nextcloud?label=release)](https://github.com/TomasPopovas/geoguard-nextcloud/releases/latest)
+![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-2ea44f)
 ![Nextcloud 33–35](https://img.shields.io/badge/Nextcloud-33%E2%80%9335-0082c9)
 ![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
@@ -73,8 +73,9 @@ Run on the Nextcloud server; replace `/var/www/nextcloud` with your Nextcloud di
 ```bash
 cd /var/www/nextcloud
 curl -fL -o /tmp/geoguard.tar.gz \
-  https://github.com/TomasPopovas/geoguard-nextcloud/releases/latest/download/geoguard.tar.gz
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps        # or custom_apps, if you use it
+  https://github.com/TomasPopovas/geoguard-nextcloud/archive/refs/heads/main.tar.gz
+sudo mkdir apps/geoguard        # or custom_apps, if you use it
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:enable geoguard
 ```
@@ -102,7 +103,8 @@ Download the new archive as in the installation, then:
 ```bash
 cd /var/www/nextcloud
 sudo mv apps/geoguard /root/geoguard-old        # kept for rollback; outside apps
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps
+sudo mkdir apps/geoguard
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:disable geoguard
 sudo -u www-data php occ app:enable geoguard
@@ -198,8 +200,9 @@ Auf dem Nextcloud-Server ausführen; `/var/www/nextcloud` durch Ihr Nextcloud-Ve
 ```bash
 cd /var/www/nextcloud
 curl -fL -o /tmp/geoguard.tar.gz \
-  https://github.com/TomasPopovas/geoguard-nextcloud/releases/latest/download/geoguard.tar.gz
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps        # oder custom_apps, falls verwendet
+  https://github.com/TomasPopovas/geoguard-nextcloud/archive/refs/heads/main.tar.gz
+sudo mkdir apps/geoguard        # oder custom_apps, falls verwendet
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:enable geoguard
 ```
@@ -227,7 +230,8 @@ Neues Archiv wie bei der Installation herunterladen, dann:
 ```bash
 cd /var/www/nextcloud
 sudo mv apps/geoguard /root/geoguard-old        # für den Rückweg; außerhalb von apps
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps
+sudo mkdir apps/geoguard
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:disable geoguard
 sudo -u www-data php occ app:enable geoguard
@@ -317,8 +321,9 @@ GeoGuard сделан вместе с Claude, ИИ-ассистентом ком
 ```bash
 cd /var/www/nextcloud
 curl -fL -o /tmp/geoguard.tar.gz \
-  https://github.com/TomasPopovas/geoguard-nextcloud/releases/latest/download/geoguard.tar.gz
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps        # или custom_apps, если используется
+  https://github.com/TomasPopovas/geoguard-nextcloud/archive/refs/heads/main.tar.gz
+sudo mkdir apps/geoguard        # или custom_apps, если используется
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:enable geoguard
 ```
@@ -346,7 +351,8 @@ sudo rm -rf /var/www/nextcloud/apps/geoguard
 ```bash
 cd /var/www/nextcloud
 sudo mv apps/geoguard /root/geoguard-old        # для отката; вне папки apps
-sudo tar -xzf /tmp/geoguard.tar.gz -C apps
+sudo mkdir apps/geoguard
+sudo tar -xzf /tmp/geoguard.tar.gz -C apps/geoguard --strip-components=1
 sudo chown -R www-data:www-data apps/geoguard
 sudo -u www-data php occ app:disable geoguard
 sudo -u www-data php occ app:enable geoguard
