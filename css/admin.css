@@ -1,0 +1,45 @@
+#geoguard { max-width: 1040px; }
+#geoguard h2 { margin: 0; font-size: 28px; }
+#geoguard h3 { margin: 0; font-size: 20px; font-weight: 700; }
+#geoguard .gg-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+#geoguard .gg-badge { padding: 6px 14px; border-radius: var(--border-radius-large, 8px); font-weight: 600; background: var(--color-background-dark); }
+#geoguard .gg-badge.block { background: var(--color-success, #d5ecdb); color: var(--color-success-text); }
+#geoguard .gg-badge.observe { background: var(--color-warning, #fdeec4); color: var(--color-warning-text); }
+#geoguard .gg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--color-border); }
+#geoguard .gg-tabs button { margin: 0; border: 0; border-radius: 8px 8px 0 0; background: transparent; min-height: 44px; padding: 0 16px; }
+#geoguard .gg-tabs button[aria-selected=true] { background: var(--color-primary-element-light); color: var(--color-primary-element-light-text); }
+#geoguard .gg-sec { display: flex; flex-direction: column; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--color-border); align-items: flex-start; }
+#geoguard .gg-sec > * { max-width: 100%; }
+#geoguard .gg-m { color: var(--color-text-maxcontrast); }
+#geoguard .gg-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+#geoguard .gg-row label { display: flex; flex-direction: column; gap: 2px; }
+#geoguard .gg-opt { display: flex; gap: 12px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
+#geoguard .gg-opt input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; flex: none; }
+#geoguard .gg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; width: 100%; }
+#geoguard .gg-stats strong { display: block; font-size: 32px; line-height: 1.2; }
+#geoguard .gg-note { width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: 8px; border: 2px solid var(--color-border-dark); }
+#geoguard .gg-note.bad { border-color: var(--color-error, #c00); }
+#geoguard .gg-note.good { border-color: var(--color-success, #2d7b41); }
+#geoguard .gg-bar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 60px; gap: 12px; align-items: center; width: 100%; }
+#geoguard .gg-bar i { display: block; height: 14px; border-radius: 4px; background: var(--color-primary-element); }
+#geoguard .gg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#geoguard .gg-chips span { display: inline-flex; align-items: center; gap: 4px; padding-left: 14px; border-radius: 8px; background: var(--color-primary-element-light); color: var(--color-primary-element-light-text); }
+#geoguard .gg-chips button { margin: 0; border: 0; background: transparent; min-width: 40px; min-height: 40px; }
+#geoguard .gg-scroll { width: 100%; overflow-x: auto; }
+#geoguard table { width: 100%; border-collapse: collapse; }
+#geoguard th, #geoguard td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; white-space: normal; }
+#geoguard thead th { color: var(--color-text-maxcontrast); }
+#geoguard .gg-num { width: 90px; }
+#geoguard .gg-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 0; background: var(--color-main-background); }
+#geoguard .gg-deny { color: var(--color-error-text, #a00); font-weight: 600; }
+@media (max-width: 600px) { #geoguard .gg-bar { grid-template-columns: 110px minmax(0, 1fr) 44px; } }
+#geoguard .gg-detail { display: block; max-width: 320px; overflow-wrap: anywhere; }
+#geoguard details summary { cursor: pointer; }
+#geoguard .gg-days { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+#geoguard .gg-days legend { padding: 0; }
+#geoguard .gg-days label { flex-direction: row; align-items: center; min-height: 34px; }
+#geoguard .gg-days input { width: 18px; height: 18px; min-height: 0; margin: 0; }
+#geoguard .gg-use { width: 20px; height: 20px; min-height: 0; margin: 0; }
+#geoguard .gg-mode { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#geoguard .gg-mode button { margin: 0; }
+#geoguard .gg-badge { border-radius: 100px; }
